@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Api\MealPlanController;
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\RecipeController;
@@ -147,5 +148,16 @@ Route::middleware('auth:sanctum')->group(function () {
         );
 
     });
+
+
+    // ======================================
+    // FITUR RENCANA MASAK
+    // ======================================
+    Route::get('/meal-plans', [MealPlanController::class, 'index']);
+
+    Route::post('/meal-plans', [MealPlanController::class, 'store']);
+
+    Route::delete('/meal-plans/{recipe}', [MealPlanController::class, 'destroy']);
+
 
 });
