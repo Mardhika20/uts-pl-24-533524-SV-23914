@@ -22,6 +22,7 @@ import HomeView from '../views/user/HomeView.vue'
 import ExploreView from '../views/user/ExploreView.vue'
 import UserRecipeDetailView from '../views/user/RecipeDetailView.vue'
 import FavoritesView from '../views/user/FavoritesView.vue'
+import MealPlansView from '../views/user/MealPlansView.vue'
 
 // Halaman pengujian REST API
 import ApiTestView from '../views/ApiTestView.vue'
@@ -134,6 +135,13 @@ const routes = [
         path: 'favorites',
         name: 'Favorites',
         component: FavoritesView,
+      },
+
+      // e. Rencana Masak
+      {
+        path: 'meal-plans',
+        name: 'MealPlans',
+        component: MealPlansView,
       },
 
       // Pengujian REST API

@@ -43,6 +43,9 @@ class Recipe extends Model
     {
         return $this->hasMany(RecipeReview::class);
     }
+
+    public function mealPlans(): HasMany
+    {
+        return $this->hasMany(MealPlan::class);
+    }
 }
-
-
