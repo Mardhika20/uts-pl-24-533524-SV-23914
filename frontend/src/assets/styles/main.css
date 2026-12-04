@@ -1,4 +1,3 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap");
 
 :root {
@@ -413,4 +412,559 @@ textarea.form-control,
   .card {
     padding: 16px;
   }
+}
+
+/* ==================================
+   P12 - Tombol Rencana Masak
+   ================================== */
+
+.detail-page .recipe-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.detail-page .meal-plan-button {
+  background: #326448;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.detail-page .meal-plan-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   P12 - HALAMAN RENCANA MASAK
+   ========================================== */
+
+.mealplans-page {
+  min-height: 100vh;
+  background: #f8f7f4;
+  color: #26392e;
+  padding: 48px 0 80px;
+}
+
+.mealplans-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.mealplans-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.mealplans-eyebrow {
+  color: #315f44;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.mealplans-heading h1 {
+  font: normal 42px Georgia, serif;
+  margin: 0 0 12px;
+}
+
+.mealplans-description {
+  color: #829087;
+  font-size: 14px;
+}
+
+.mealplans-browse {
+  display: inline-block;
+  border: none;
+  background: #315f44;
+  color: white;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mealplans-count {
+  color: #829087;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.mealplans-count strong {
+  color: #315f44;
+}
+
+.mealplans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mealplans-card {
+  background: white;
+  border: 1px solid #e1e5df;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.mealplans-image {
+  display: block;
+  height: 200px;
+  background: #eaf0e9;
+}
+
+.mealplans-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mealplans-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 55px;
+}
+
+.mealplans-card-content {
+  padding: 20px;
+}
+
+.mealplans-tag {
+  display: inline-block;
+  background: #e8f0e8;
+  color: #356347;
+  padding: 5px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mealplans-card-content h2 {
+  font: normal 23px Georgia, serif;
+  margin: 13px 0 10px;
+}
+
+.mealplans-meta {
+  color: #829087;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.mealplans-detail {
+  color: #315f44;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mealplans-state {
+  background: white;
+  border: 1px solid #e1e5df;
+  border-radius: 15px;
+  padding: 55px 20px;
+  text-align: center;
+  color: #829087;
+}
+
+.mealplans-state h2 {
+  font: normal 28px Georgia, serif;
+  color: #26392e;
+}
+
+.mealplans-state p {
+  margin-bottom: 24px;
+}
+
+.mealplans-empty-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 850px) {
+  .mealplans-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .mealplans-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mealplans-heading h1 {
+    font-size: 34px;
+  }
+
+  .mealplans-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================
+   P12 - FUNGSI HAPUS RENCANA MASAK
+   ========================================== */
+
+.mealplans-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mealplans-delete {
+  background: #fff4f2;
+  color: #b04444;
+  border: 1px solid #eac8c4;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mealplans-delete:hover:not(:disabled) {
+  background: #fce6e2;
+}
+
+.mealplans-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mealplans-success {
+  color: #326448;
+  background: #e8f0e8;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.mealplans-action-error {
+  color: #b04444;
+  background: #fff4f2;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   RECIPE DETAIL PAGE - Pemulihan layout asli
+   ========================================== */
+.detail-page {
+  background: #f8f7f4;
+  color: #26392e;
+  min-height: 100vh;
+  padding: 30px 0 72px;
+}
+.detail-page > .container {
+  width: 100%;
+  max-width: 1160px;
+  padding: 0 24px;
+  margin: 0 auto;
+}
+.detail-page .back {
+  border: 0;
+  background: transparent;
+  color: #346347;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 26px;
+  padding: 0;
+}
+.detail-page .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.93fr);
+  gap: 38px;
+  align-items: start;
+}
+.detail-page .main-photo {
+  height: 370px;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #e8eee6;
+}
+.detail-page .main-photo img,
+.detail-page .related .card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.detail-page .main-photo .placeholder,
+.detail-page .related .placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 56px;
+}
+.detail-page .summary { padding-top: 10px; }
+.detail-page .summary .tag,
+.detail-page .ingredients .tag,
+.detail-page .related .tag {
+  display: inline-block;
+  border-radius: 30px;
+  background: #e8f0e8;
+  color: #356347;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.detail-page .summary h1 {
+  font: normal 44px/1.15 Georgia, 'Times New Roman', serif;
+  margin: 18px 0 14px;
+}
+.detail-page .summary .description {
+  font-size: 14px;
+  color: #829087;
+  line-height: 1.9;
+  margin: 0 0 18px;
+}
+.detail-page .stats {
+  display: flex;
+  gap: 32px;
+  border-top: 1px solid #e3e6df;
+  border-bottom: 1px solid #e3e6df;
+  padding: 19px 0;
+  margin: 20px 0;
+}
+.detail-page .stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 90px;
+}
+.detail-page .stat-icon { color: #3b7050; font-size: 21px; }
+.detail-page .stats strong { font-size: 14px; }
+.detail-page .stats small { color: #8d988f; font-size: 11px; }
+.detail-page .favorite {
+  background: white;
+  border: 1px solid #dfe5dd;
+  border-radius: 9px;
+  padding: 12px 18px;
+  color: #315e43;
+  font-weight: 700;
+  cursor: pointer;
+}
+.detail-page .favorite:disabled,
+.detail-page .related .heart:disabled { opacity: .55; }
+.detail-page .summary .subtle {
+  color: #849087;
+  font-size: 11px;
+  margin-top: 13px;
+}
+.detail-page .content-grid {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 34px;
+  margin-top: 30px;
+}
+.detail-page .ingredients {
+  background: white;
+  border: 1px solid #e3e7e0;
+  border-radius: 15px;
+  padding: 22px;
+}
+.detail-page .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.detail-page .content-grid h2,
+.detail-page .related h2 {
+  font: normal 27px Georgia, 'Times New Roman', serif;
+  margin: 0 0 18px;
+}
+.detail-page .section-heading h2 { margin: 0; }
+.detail-page .content-grid .hint,
+.detail-page .related .hint {
+  font-size: 12px;
+  color: #8a968d;
+  line-height: 1.7;
+  margin: 15px 0 20px;
+}
+.detail-page .ingredients ul { list-style: none; margin: 0; padding: 0; }
+.detail-page .ingredients li { border-bottom: 1px solid #edf0eb; padding: 12px 0; }
+.detail-page .ingredients label {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.detail-page .ingredients input { accent-color: #346347; margin-top: 2px; }
+.detail-page .ingredients input:checked + span { text-decoration: line-through; color: #9ba69e; }
+.detail-page .instructions { padding: 10px 0; }
+.detail-page .instructions ol { list-style: none; padding: 0; margin: 24px 0; }
+.detail-page .instructions li { display: flex; gap: 16px; margin-bottom: 23px; }
+.detail-page .step-number {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e8f0e8;
+  color: #356347;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+.detail-page .instructions h3 { font-size: 15px; margin: 5px 0 8px; }
+.detail-page .instructions li p {
+  font-size: 13px;
+  color: #829087;
+  line-height: 1.8;
+  margin: 0;
+  white-space: pre-line;
+}
+.detail-page .related { margin-top: 48px; }
+.detail-page .related h2 { margin-bottom: 0; }
+.detail-page .related .recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+.detail-page .related .recipe-card {
+  background: white;
+  border: 1px solid #e1e5df;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.detail-page .related .card-photo {
+  height: 150px;
+  position: relative;
+  cursor: pointer;
+  background: #eaf0e9;
+}
+.detail-page .related .heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #7d8d82;
+  font-size: 23px;
+  cursor: pointer;
+}
+.detail-page .related .heart.active { background: #326448; color: white; }
+.detail-page .related .card-body { padding: 15px; cursor: pointer; }
+.detail-page .related .card-body h3 {
+  font: normal 20px Georgia, 'Times New Roman', serif;
+  margin: 10px 0;
+}
+.detail-page .related .card-body p { font-size: 12px; color: #88968b; margin: 0; }
+.detail-page > .container > .status { padding: 60px 0; text-align: center; }
+.detail-page > .container > .error,
+.detail-page .summary .error { color: #b04444; }
+.detail-page .summary .small { font-size: 12px; }
+
+/* TAHAP 6e - Pesan validasi tanpa kotak, sesuai desain asli */
+.detail-page .meal-plan-error,
+.detail-page .meal-plan-success {
+  margin: 13px 0 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.detail-page .meal-plan-error { color: #b04444; }
+.detail-page .meal-plan-success { color: #849087; }
+.detail-page .meal-plan-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #315f44;
+  font-size: 11px;
+  text-decoration: none;
+}
+.detail-page .meal-plan-link:hover { text-decoration: underline; }
+
+/* TAHAP 6e - Peringatan kapasitas pada halaman Rencana Masak */
+.mealplans-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 10px;
+  color: #92400e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mealplans-warning-icon { font-size: 22px; flex-shrink: 0; }
+.mealplans-warning strong { display: block; font-weight: 600; }
+.mealplans-warning p { margin: 4px 0 0; }
+
+/* Responsive halaman detail resep */
+@media (max-width: 850px) {
+  .detail-page .hero,
+  .detail-page .content-grid { grid-template-columns: 1fr; }
+  .detail-page .related .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .detail-page .summary h1 { font-size: 34px; }
+  .detail-page .main-photo { height: 250px; }
+  .detail-page .stats { gap: 12px; justify-content: space-between; }
+  .detail-page .stats > div { min-width: 0; }
+  .detail-page .related .recipe-grid { grid-template-columns: 1fr; }
+  .detail-page .related .card-photo { height: 200px; }
+}
+
+
+/* ==========================================
+   TAHAP 6e - Peringatan Batas Rencana Masak
+   ========================================== */
+
+.mealplans-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background-color: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 10px;
+  color: #92400e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mealplans-warning-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.mealplans-warning strong {
+  display: block;
+  font-weight: 600;
+}
+
+.mealplans-warning p {
+  margin: 4px 0 0;
 }
