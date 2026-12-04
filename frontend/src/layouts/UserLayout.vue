@@ -10,6 +10,7 @@ const menus = [
   { label: 'Beranda', path: '/home' },
   { label: 'Jelajahi Resep', path: '/recipes' },
   { label: 'Favorit Saya', path: '/favorites' },
+  { label: 'Rencana Masak', path: '/meal-plans' },
 ]
 
 // State modal logout
